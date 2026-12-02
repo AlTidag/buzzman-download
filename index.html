@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הורדת אפליקציית Buzzman</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #121331;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #f39c12;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .manual-links {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .manual-links a {
+            color: #f39c12;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader"></div>
+    <h2>מעביר אותך לחנות האפליקציות...</h2>
+    <p>מיד נתחיל בהורדת Buzzman</p>
+
+    <div class="manual-links">
+        לא עברת אוטומטית? 
+        <a href="https://apps.apple.com/il/app/buzzman/id6808693592?l=he">App Store</a> | 
+        <a href="https://play.google.com/store/apps/details?id=com.buzzman.zmanim.alerts">Google Play</a>
+    </div>
+
+    <script>
+        const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.buzzman.zmanim.alerts";
+        const APP_STORE_URL = "https://apps.apple.com/il/app/buzzman/id6808693592?l=he";
+        const FALLBACK_URL = "https://play.google.com/store/apps/details?id=com.buzzman.zmanim.alerts";
+
+        function redirect() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // זיהוי אנדרואיד
+            if (/android/i.test(userAgent)) {
+                window.location.href = PLAY_STORE_URL;
+            } 
+            // זיהוי אייפון / אייפד
+            else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                window.location.href = APP_STORE_URL;
+            } 
+            // מחשב / מכשיר אחר
+            else {
+                window.location.href = FALLBACK_URL;
+            }
+        }
+
+        setTimeout(redirect, 400); 
+    </script>
+</body>
+</html>
